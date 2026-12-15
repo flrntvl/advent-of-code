@@ -63,3 +63,17 @@ To run the tests, add your own files next to each `Solution.php`:
 - `input.txt`: your personal puzzle input
 
 Each player gets a different input, so the expected answers in the tests are the ones for my own input. Tests running on the puzzle examples will pass for everyone, but those running on `input.txt` will fail with yours: replace the expected values with your own answers.
+
+## Commit convention
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org): `type(scope): description`.
+
+- **type**: `feat` for a puzzle solution, `fix` for a correction, `refactor` for a code change with the same result, `test` for tests only, `docs` for documentation, `chore` for tooling and configuration
+- **scope**: the year and language folder, e.g. `2026/php`; omitted for changes to the whole repository
+- **description**: in English, imperative mood, lowercase, no final period
+
+```
+chore(2026/php): set up project with Docker, Composer and dev tools
+feat(2026/php): solve day 01
+docs: add commit convention to README
+```
