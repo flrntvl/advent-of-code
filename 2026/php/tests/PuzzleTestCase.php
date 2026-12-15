@@ -29,4 +29,34 @@ abstract class PuzzleTestCase extends TestCase
 
         return $content;
     }
+
+    /**
+     * Loads one example from a file holding several examples separated by blank lines.
+     *
+     * @param int $index Zero-based position of the example in the file
+     */
+    protected static function loadExample(string $filename, int $index): string
+    {
+        $examples = preg_split('/\R\s*\R/', trim(self::loadFile($filename)));
+
+        if ($examples === false || !isset($examples[$index])) {
+            throw new \RuntimeException("Example #$index not found in $filename");
+        }
+
+        return $examples[$index];
+    }
+
+    /**
+     * Loads the expected answer for the given part from answers.txt (one answer per line).
+     */
+    protected static function loadAnswer(int $part): int
+    {
+        $answers = explode("\n", trim(self::loadFile('answers.txt')));
+
+        if (!isset($answers[$part - 1])) {
+            self::markTestSkipped("No answer for part $part in answers.txt");
+        }
+
+        return (int) $answers[$part - 1];
+    }
 }
