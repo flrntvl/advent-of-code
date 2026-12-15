@@ -51,12 +51,22 @@ abstract class PuzzleTestCase extends TestCase
      */
     protected static function loadAnswer(int $part): int
     {
-        $answers = explode("\n", trim(self::loadFile('answers.txt')));
+        return self::loadAnswerFrom('answers.txt', $part - 1);
+    }
 
-        if (!isset($answers[$part - 1])) {
-            self::markTestSkipped("No answer for part $part in answers.txt");
+    /**
+     * Loads one expected answer from a file holding one answer per line.
+     *
+     * @param int $index Zero-based line of the answer in the file
+     */
+    protected static function loadAnswerFrom(string $filename, int $index): int
+    {
+        $answers = explode("\n", trim(self::loadFile($filename)));
+
+        if (!isset($answers[$index])) {
+            self::markTestSkipped("No answer #$index in $filename");
         }
 
-        return (int) $answers[$part - 1];
+        return (int) $answers[$index];
     }
 }

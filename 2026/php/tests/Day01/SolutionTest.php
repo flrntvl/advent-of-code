@@ -23,21 +23,21 @@ final class SolutionTest extends PuzzleTestCase
 
     public function testPart1WithExample(): void
     {
-        self::assertSame(186276, new Solution()->part1(self::loadFile('example.txt')));
+        self::assertSame(self::loadAnswerFrom('example-answers.txt', 0), new Solution()->part1(self::loadFile('example.txt')));
     }
 
     public function testPart2WithExample(): void
     {
-        self::assertSame(193050, new Solution()->part2(self::loadFile('example.txt')));
+        self::assertSame(self::loadAnswerFrom('example-answers.txt', 1), new Solution()->part2(self::loadFile('example.txt')));
     }
 
     public function testPart1WithInput(): void
     {
-        self::assertSame(183804900, new Solution()->part1(self::loadFile('input.txt')));
+        self::assertSame(self::loadAnswer(1), new Solution()->part1(self::loadFile('input.txt')));
     }
 
     public function testPart2WithInput(): void
     {
-        self::assertSame(205555632, new Solution()->part2(self::loadFile('input.txt')));
+        self::assertSame(self::loadAnswer(2), new Solution()->part2(self::loadFile('input.txt')));
     }
 }

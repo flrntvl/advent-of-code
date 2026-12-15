@@ -23,46 +23,52 @@ final class SolutionTest extends PuzzleTestCase
     }
 
     /**
-     * @return iterable<string, array{string, int}>
+     * @return iterable<string, array{int}> Case name => [zero-based example index in the file]
      */
     public static function part1ExampleProgramProvider(): iterable
     {
-        yield 'obbvb' => ['obbvb', 16];
-        yield 'roygbv' => ['roygbv', 11];
-        yield 'vbgyor' => ['vbgyor', 30];
-        yield 'vvvvvv' => ['vvvvvv', 35];
+        yield 'example program 1' => [0];
+        yield 'example program 2' => [1];
+        yield 'example program 3' => [2];
+        yield 'example program 4' => [3];
     }
 
     #[DataProvider('part1ExampleProgramProvider')]
-    public function testPart1WithExamplePrograms(string $program, int $expectedDistance): void
+    public function testPart1WithExamplePrograms(int $index): void
     {
+        $program = self::loadExample('example-part1.txt', $index);
+        $expectedDistance = self::loadAnswerFrom('example-part1-answers.txt', $index);
+
         self::assertSame($expectedDistance, new Solution()->part1($program));
     }
 
     public function testPart1WithInput(): void
     {
-        self::assertSame(3960, new Solution()->part1(self::loadFile('input.txt')));
+        self::assertSame(self::loadAnswer(1), new Solution()->part1(self::loadFile('input.txt')));
     }
 
     /**
-     * @return iterable<string, array{string, int}>
+     * @return iterable<string, array{int}> Case name => [zero-based example index in the file]
      */
     public static function part2ExampleProgramProvider(): iterable
     {
-        yield 'rybryb' => ['rybryb', 32];
-        yield 'vrvbvg' => ['vrvbvg', 33];
-        yield 'groovyyoyo' => ['groovyyoyo', 55];
-        yield 'roygbvroygbvroygbv' => ['roygbvroygbvroygbv', 103];
+        yield 'example program 1' => [0];
+        yield 'example program 2' => [1];
+        yield 'example program 3' => [2];
+        yield 'example program 4' => [3];
     }
 
     #[DataProvider('part2ExampleProgramProvider')]
-    public function testPart2WithExamplePrograms(string $program, int $expectedDistance): void
+    public function testPart2WithExamplePrograms(int $index): void
     {
+        $program = self::loadExample('example-part2.txt', $index);
+        $expectedDistance = self::loadAnswerFrom('example-part2-answers.txt', $index);
+
         self::assertSame($expectedDistance, new Solution()->part2($program));
     }
 
     public function testPart2WithInput(): void
     {
-        self::assertSame(6445, new Solution()->part2(self::loadFile('input.txt')));
+        self::assertSame(self::loadAnswer(2), new Solution()->part2(self::loadFile('input.txt')));
     }
 }
