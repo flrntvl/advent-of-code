@@ -50,6 +50,12 @@ docker compose run --rm php composer install
 | `docker compose run --rm php composer stan` | Static analysis ([PHPStan](https://phpstan.org), max level) |
 | `docker compose run --rm php composer cs` | Fix coding style ([PHP-CS-Fixer](https://cs.symfony.com), PER-CS) |
 
+To run the tests of a single day, pass its folder:
+
+```sh
+docker compose run --rm php composer test -- tests/Day01
+```
+
 ## Puzzle inputs
 
 This repository does not include puzzle texts, examples or inputs, as requested by the [Advent of Code FAQ](https://adventofcode.com/2026/about#faq_copying):
