@@ -67,15 +67,21 @@ To run the tests, add your own files next to each `Solution.php`:
 
 - `input.txt`: your personal puzzle input
 - `answers.txt`: your answers, one per line (part 1, then part 2)
-- `example*.txt`: the examples from the puzzle description, for the days whose tests read them
+- `example*.txt`: the examples from the puzzle description, each with an `*-answers.txt` file holding their expected results, one per line
 
 Tests whose file is missing are skipped instead of failing.
 
-### Why answers are not versioned
+### Why answers and examples are not versioned
 
-Each player gets a different input, so answers are personal too. It is better to keep them out of the repository, in `answers.txt`: they only match my own input, so they are of no use to anyone else, and keeping them private avoids giving away puzzle results.
+Beyond what the FAQ asks, everything else coming from the puzzles is kept out of the repository too, so the tests contain no puzzle data at all:
 
-Some of the first days may still have their answers written directly in the tests.
+- **Answers**, in `answers.txt`, even though they only match my own input.
+- **Examples and their expected results**, in `example*.txt`, even though they can be read by anyone on the puzzle pages (except for part 2, which only shows up once part 1 is solved).
+
+This choice was made after the first days had been pushed, so some of this data is still visible in the Git history, in the commits that came before:
+
+- **Days 1 and 2**: answers, examples and their expected results.
+- **Day 3**: only the expected results of the examples.
 
 ## Commit convention
 
