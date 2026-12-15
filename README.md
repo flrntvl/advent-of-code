@@ -9,7 +9,7 @@ My solutions to [Advent of Code](https://adventofcode.com), the yearly programmi
 
 > [!NOTE]
 > **About AI.** As the [Advent of Code FAQ](https://adventofcode.com/2026/about#faq_ai) puts it, "Advent of Code puzzles are designed to be interesting for humans to solve", so I don't use AI to solve the puzzles.
-> AI is only used to set up the project: the Docker environment and the configuration of Composer, PHPUnit, PHPStan and PHP-CS-Fixer, and possibly to help fix PHPStan errors. Never to solve the puzzles themselves.
+> AI is only used around the puzzles: to set up the project (the Docker environment and the configuration of Composer, PHPUnit, PHPStan and PHP-CS-Fixer), possibly to help fix PHPStan errors, and to write tests more easily, for example by turning the puzzle examples into test cases. None of this touches the puzzle logic: AI is never used to solve the puzzles themselves.
 > Documentation such as this README is also written with AI, based on what I want to say and reviewed by me.
 
 ## Structure
