@@ -65,10 +65,17 @@ This repository does not include puzzle texts, examples or inputs, as requested 
 
 To run the tests, add your own files next to each `Solution.php`:
 
-- `example.txt`: the example from the puzzle description
 - `input.txt`: your personal puzzle input
+- `answers.txt`: your answers, one per line (part 1, then part 2)
+- `example*.txt`: the examples from the puzzle description, for the days whose tests read them
 
-Each player gets a different input, so the expected answers in the tests are the ones for my own input. Tests running on the puzzle examples will pass for everyone, but those running on `input.txt` will fail with yours: replace the expected values with your own answers.
+Tests whose file is missing are skipped instead of failing.
+
+### Why answers are not versioned
+
+Each player gets a different input, so answers are personal too. It is better to keep them out of the repository, in `answers.txt`: they only match my own input, so they are of no use to anyone else, and keeping them private avoids giving away puzzle results.
+
+Some of the first days may still have their answers written directly in the tests.
 
 ## Commit convention
 
