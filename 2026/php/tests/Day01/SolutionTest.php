@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace AdventOfCode\Year2026\Tests\Day01;
 
 use AdventOfCode\Year2026\Day01\Solution;
+use AdventOfCode\Year2026\Tests\PuzzleTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\TestCase;
 
 /**
  * Day 1: Dusty Shed
@@ -14,17 +14,11 @@ use PHPUnit\Framework\TestCase;
  * @see https://adventofcode.com/2026/day/1
  */
 #[CoversClass(Solution::class)]
-final class SolutionTest extends TestCase
+final class SolutionTest extends PuzzleTestCase
 {
-    private static function loadFile(string $filename): string
+    protected static function day(): string
     {
-        $content = file_get_contents(__DIR__ . '/../../src/Day01/' . $filename);
-
-        if ($content === false) {
-            throw new \RuntimeException("Cannot read $filename");
-        }
-
-        return $content;
+        return 'Day01';
     }
 
     public function testPart1WithExample(): void
