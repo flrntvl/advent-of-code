@@ -1,0 +1,23 @@
+# Composer
+vendor/
+
+# PHPUnit
+.phpunit.cache/
+.phpunit.result.cache
+
+# PHP-CS-Fixer
+.php-cs-fixer.cache
+.php-cs-fixer.php
+
+# Advent of Code: puzzle inputs, texts and examples must not be shared
+# See https://adventofcode.com/2026/about#faq_copying
+input.txt
+example*.txt
+**/src/*/README.md
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/

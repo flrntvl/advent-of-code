@@ -1,0 +1,32 @@
+{
+    "name": "flrntvl/advent-of-code-2026",
+    "description": "My Advent of Code 2026 solutions in PHP",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.6"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "^2.4",
+        "phpunit/phpunit": "^13.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "AdventOfCode\\Year2026\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AdventOfCode\\Year2026\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs": "php-cs-fixer fix",
+        "stan": "phpstan analyse"
+    }
+}

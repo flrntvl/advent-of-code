@@ -1,0 +1,65 @@
+# Advent of Code
+
+My solutions to [Advent of Code](https://adventofcode.com), the yearly programming puzzle event.
+
+> [!WARNING]
+> **Spoilers ahead.** This repository contains full solutions. If you haven't solved a puzzle yet, try it on your own first: the fun of Advent of Code is in finding the solution, not in reading someone else's.
+>
+> Feel free to look around once you've given it a real try, to compare approaches or get unstuck. But please don't just copy these solutions to collect stars.
+
+> [!NOTE]
+> **About AI.** As the [Advent of Code FAQ](https://adventofcode.com/2026/about#faq_ai) puts it, "Advent of Code puzzles are designed to be interesting for humans to solve", so I don't use AI to solve the puzzles.
+> AI is only used to set up the project: the Docker environment and the configuration of Composer, PHPUnit, PHPStan and PHP-CS-Fixer, and possibly to help fix PHPStan errors. Never to solve the puzzles themselves.
+> Documentation such as this README is also written with AI, based on what I want to say and reviewed by me.
+
+## Structure
+
+Solutions are organized by year, then by language. Advent of Code puzzles are also a great way to discover a new language, so the repository is split by language from the start: PHP for now, other languages may follow over time.
+
+```
+2026/
+└── php/
+    ├── src/
+    │   └── Day01/
+    │       └── Solution.php
+    └── tests/
+        └── Day01/
+            └── SolutionTest.php
+```
+
+Each day has a `Solution` class with one method per puzzle part, and a test class that checks them.
+
+## 2026 · PHP
+
+The only requirement is [Docker](https://www.docker.com): PHP 8.6 and Composer run in a container, nothing needs to be installed locally.
+
+All commands are run from `2026/php/`.
+
+### Setup
+
+```sh
+docker compose build
+docker compose run --rm php composer install
+```
+
+### Tools
+
+| Command | Description |
+|---|---|
+| `docker compose run --rm php composer test` | Run the tests ([PHPUnit](https://phpunit.de)) |
+| `docker compose run --rm php composer stan` | Static analysis ([PHPStan](https://phpstan.org), max level) |
+| `docker compose run --rm php composer cs` | Fix coding style ([PHP-CS-Fixer](https://cs.symfony.com), PER-CS) |
+
+## Puzzle inputs
+
+This repository does not include puzzle texts, examples or inputs, as requested by the [Advent of Code FAQ](https://adventofcode.com/2026/about#faq_copying):
+
+> **Can I copy/redistribute part of Advent of Code?**
+> Please don't. Advent of Code is free to *use*, not free to copy. If you're posting a code repository somewhere, please don't include parts of Advent of Code like the puzzle text or your inputs. If you're making a website, please don't make it look like Advent of Code or name it something similar.
+
+To run the tests, add your own files next to each `Solution.php`:
+
+- `example.txt`: the example from the puzzle description
+- `input.txt`: your personal puzzle input
+
+Each player gets a different input, so the expected answers in the tests are the ones for my own input. Tests running on the puzzle examples will pass for everyone, but those running on `input.txt` will fail with yours: replace the expected values with your own answers.
