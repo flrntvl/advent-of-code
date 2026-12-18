@@ -61,12 +61,30 @@ abstract class PuzzleTestCase extends TestCase
      */
     protected static function loadAnswerFrom(string $filename, int $index): int
     {
+        return (int) self::loadTextAnswerFrom($filename, $index);
+    }
+
+    /**
+     * Same as loadAnswer(), for answers that are not numbers (e.g. coordinates).
+     */
+    protected static function loadTextAnswer(int $part): string
+    {
+        return self::loadTextAnswerFrom('answers.txt', $part - 1);
+    }
+
+    /**
+     * Same as loadAnswerFrom(), for answers that are not numbers (e.g. coordinates).
+     *
+     * @param int $index Zero-based line of the answer in the file
+     */
+    protected static function loadTextAnswerFrom(string $filename, int $index): string
+    {
         $answers = explode("\n", trim(self::loadFile($filename)));
 
         if (!isset($answers[$index])) {
             self::markTestSkipped("No answer #$index in $filename");
         }
 
-        return (int) $answers[$index];
+        return $answers[$index];
     }
 }
