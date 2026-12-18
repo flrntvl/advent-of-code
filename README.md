@@ -8,8 +8,12 @@ My solutions to [Advent of Code](https://adventofcode.com), the yearly programmi
 > Feel free to look around once you've given it a real try, to compare approaches or get unstuck. But please don't just copy these solutions to collect stars.
 
 > [!NOTE]
-> **About AI.** As the [Advent of Code FAQ](https://adventofcode.com/2026/about#faq_ai) puts it, "Advent of Code puzzles are designed to be interesting for humans to solve", so I don't use AI to solve the puzzles.
-> AI is only used around the puzzles: to set up the project (the Docker environment and the configuration of Composer, PHPUnit, PHPStan and PHP-CS-Fixer), possibly to help fix PHPStan errors, and to write tests more easily, for example by turning the puzzle examples into test cases. None of this touches the puzzle logic: AI is never used to solve the puzzles themselves.
+> **About AI.** As the [Advent of Code FAQ](https://adventofcode.com/2026/about#faq_ai) puts it, "Advent of Code puzzles are designed to be interesting for humans to solve", so I try to keep the thinking on my side.
+> While solving, I use AI as a tutor: to translate the puzzle text into French, to explain algorithmic concepts, and to give me hints when I'm stuck, rather than giving me the answer. I work out the algorithm step by step, and only move on once I understand why it works.
+> Most of the time, I write the code myself and ask AI to refactor it, to make it cleaner and easier to read. On some days (e.g. Days 5 and 6), AI wrote it from the approach we worked out together.
+> I'm not racing for stars: the goal is to get better at algorithms, and using resources such as the internet and AI as tutors is part of how I learn.
+> I chose to work this way, and to be open and honest about it, because it is how developers work anyway: we rely on documentation, the internet and now AI, as long as we understand the code we ship.
+> AI is also used around the puzzles: to set up the project (the Docker environment and the configuration of Composer, PHPUnit, PHPStan and PHP-CS-Fixer), to help fix PHPStan errors, and to write tests more easily, for example by turning the puzzle examples into test cases.
 > Documentation such as this README is also written with AI, based on what I want to say and reviewed by me.
 
 ## Structure
