@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace AdventOfCode\Year2026\Day01;
 
+use AdventOfCode\Year2026\Input;
+
 /**
  * Day 1: Dusty Shed
  *
@@ -36,7 +38,7 @@ final class Solution
      */
     private function countOccurrences(string $input): array
     {
-        $lines = explode("\n", trim($input));
+        $lines = Input::lines($input);
 
         $occurrences = [];
 

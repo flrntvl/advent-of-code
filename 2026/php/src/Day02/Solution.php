@@ -19,7 +19,7 @@ final class Solution
 
         $totalDistance = 0;
 
-        $destinations = str_split(trim($input));
+        $destinations = $this->parseProgram($input);
 
         foreach ($destinations as $targetColor) {
             $totalDistance += $this->distanceTo($currentColor, $targetColor);
@@ -35,7 +35,7 @@ final class Solution
 
         $totalDistance = 0;
 
-        $bag = array_count_values(str_split(trim($input)));
+        $bag = array_count_values($this->parseProgram($input));
 
         while (!empty($bag)) {
             $targetColor = $this->pickFarthestColor($bag, $currentColor);
@@ -52,6 +52,15 @@ final class Solution
         return $totalDistance;
     }
 
+    /**
+     * Splits the robot's program into its color instructions, e.g. "rybryb" => ['r', 'y', 'b', 'r', 'y', 'b'].
+     *
+     * @return list<string>
+     */
+    private function parseProgram(string $input): array
+    {
+        return str_split(trim($input));
+    }
 
     private function distanceTo(string $currentColor, string $targetColor): int
     {

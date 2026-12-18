@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace AdventOfCode\Year2026\Day03;
 
+use AdventOfCode\Year2026\Input;
+
 /**
  * Day 3: Foggy Forest
  *
@@ -61,13 +63,7 @@ final class Solution
      */
     private function parseGrid(string $input): array
     {
-        $rows = preg_split('/\R/', trim($input));
-
-        if ($rows === false) {
-            throw new \RuntimeException('Cannot split the input into rows');
-        }
-
-        return $rows;
+        return Input::lines($input);
     }
 
     private function isTree(string $cell): bool
