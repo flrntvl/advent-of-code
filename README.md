@@ -66,6 +66,7 @@ This repository does not include puzzle texts, examples or inputs, as requested 
 To run the tests, add your own files next to each `Solution.php`:
 
 - `input.txt`: your personal puzzle input
+- `input-setup.txt`: extra personal values given in the puzzle text, when a part needs them (e.g. Day 6 part 2)
 - `answers.txt`: your answers, one per line (part 1, then part 2)
 - `example*.txt`: the examples from the puzzle description, each with an `*-answers.txt` file holding their expected results, one per line
 
