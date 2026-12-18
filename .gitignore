@@ -11,7 +11,7 @@ vendor/
 
 # Advent of Code: puzzle inputs, texts and examples must not be shared
 # See https://adventofcode.com/2026/about#faq_copying
-input.txt
+input*.txt
 answers.txt
 example*.txt
 **/src/*/README.md
